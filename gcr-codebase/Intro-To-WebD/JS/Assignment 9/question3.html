@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q3: Interactive FAQ - jQuery Assignment 9</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --hover-color: #38bdf8;
+      --highlight-bg: #1e3a5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .nav-bar {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .tip-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #bae6fd;
+    }
+
+    /* FAQ List */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* 4. Parent highlight when input is focused */
+    .faq-item.parent-highlighted {
+      background: var(--highlight-bg) !important;
+      border-color: #60a5fa !important;
+      box-shadow: 0 0 15px rgba(96, 165, 250, 0.25);
+    }
+
+    /* 1 & 2: Question Header */
+    .faq-question {
+      padding: 18px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-toggle-icon {
+      font-size: 18px;
+      color: var(--primary);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-question.active .faq-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Answer Container */
+    .faq-answer {
+      display: none;
+      padding: 0 20px 20px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .faq-answer p {
+      margin-top: 14px;
+    }
+
+    /* 4 & 5: Answer input field */
+    .answer-feedback-group {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .answer-feedback-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .answer-feedback-input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: 13px;
+      transition: border-color 0.2s;
+    }
+
+    .answer-feedback-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-feedback-submit {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-feedback-submit:hover {
+      background: var(--primary);
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+      <span class="badge">Question 3</span>
+    </nav>
+
+    <header>
+      <h1>Interactive FAQ Section</h1>
+      <p class="subtitle">
+        Expandable Q&amp;A accordion showcasing click toggle, hover color shifts, double-click collapse all, and input focus/blur parent highlighting.
+      </p>
+    </header>
+
+    <div class="tip-box">
+      <strong>Pro Tip:</strong> Click any question to toggle the answer. Double-click any question to collapse all answers at once. Focus inside any feedback box to highlight the parent question container!
+    </div>
+
+    <main class="faq-list">
+      <!-- 5 FAQ Elements -->
+      <article class="faq-item" id="faq-1">
+        <div class="faq-question">
+          <span>1. What is jQuery and why is it used?</span>
+          <span class="faq-toggle-icon">&#9662;</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            jQuery is a lightweight, "write less, do more" JavaScript library designed to simplify HTML DOM tree traversal and manipulation, event handling, CSS animations, and AJAX.
+          </p>
+          <div class="answer-feedback-group">
+            <label for="input-1">Ask Question:</label>
+            <input type="text" id="input-1" class="answer-feedback-input" placeholder="Type clarification query (focus to highlight)..." />
+            <button class="btn-feedback-submit">Submit</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" id="faq-2">
+        <div class="faq-question">
+          <span>2. How do jQuery selectors work under the hood?</span>
+          <span class="faq-toggle-icon">&#9662;</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            jQuery uses CSS-style selectors powered by the Sizzle engine (and native <code>document.querySelectorAll</code>). They allow selecting DOM elements by tag name, ID, class, attributes, or hierarchical relationships.
+          </p>
+          <div class="answer-feedback-group">
+            <label for="input-2">Ask Question:</label>
+            <input type="text" id="input-2" class="answer-feedback-input" placeholder="Type clarification query (focus to highlight)..." />
+            <button class="btn-feedback-submit">Submit</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" id="faq-3">
+        <div class="faq-question">
+          <span>3. What is the advantage of event delegation via .on()?</span>
+          <span class="faq-toggle-icon">&#9662;</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Event delegation attaches a single event listener to a parent element that analyzes bubbling events, allowing listeners to respond to dynamic child elements added in the future without re-binding.
+          </p>
+          <div class="answer-feedback-group">
+            <label for="input-3">Ask Question:</label>
+            <input type="text" id="input-3" class="answer-feedback-input" placeholder="Type clarification query (focus to highlight)..." />
+            <button class="btn-feedback-submit">Submit</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" id="faq-4">
+        <div class="faq-question">
+          <span>4. How does jQuery manage animations and effects?</span>
+          <span class="faq-toggle-icon">&#9662;</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            jQuery provides built-in methods like <code>fadeIn()</code>, <code>fadeOut()</code>, <code>slideDown()</code>, <code>slideUp()</code>, and <code>animate()</code> which interpolate CSS properties progressively over a timed duration.
+          </p>
+          <div class="answer-feedback-group">
+            <label for="input-4">Ask Question:</label>
+            <input type="text" id="input-4" class="answer-feedback-input" placeholder="Type clarification query (focus to highlight)..." />
+            <button class="btn-feedback-submit">Submit</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item" id="faq-5">
+        <div class="faq-question">
+          <span>5. What is the role of jQuery.noConflict()?</span>
+          <span class="faq-toggle-icon">&#9662;</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            <code>jQuery.noConflict()</code> relinquishes jQuery's control of the <code>$</code> variable so that other libraries (such as Prototype, AngularJS, or another version of jQuery) can use it without variable collisions.
+          </p>
+          <div class="answer-feedback-group">
+            <label for="input-5">Ask Question:</label>
+            <input type="text" id="input-5" class="answer-feedback-input" placeholder="Type clarification query (focus to highlight)..." />
+            <button class="btn-feedback-submit">Submit</button>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="question3.js"></script>
+</body>
+</html>

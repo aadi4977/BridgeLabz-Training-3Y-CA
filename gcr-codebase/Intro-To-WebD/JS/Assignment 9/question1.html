@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q1: Welcome Page Greeting - jQuery Assignment 9</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .nav-bar {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Greeting Interactive Box */
+    .greeting-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .greeting-box:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .greeting-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .time-badge {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .click-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* Welcome message container */
+    #welcomeMessage {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    #welcomeMessage h3 {
+      color: var(--success);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    #welcomeMessage p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    /* 5 Elements Grid: System Status & User Metrics */
+    .elements-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    /* Action Controls */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Custom Toast Notification */
+    #alertToast {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 16px 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+      <span class="badge">Question 1</span>
+    </nav>
+
+    <header>
+      <h1>Welcome Page Greeting</h1>
+      <p class="subtitle">
+        Dynamic page greeting based on user local time, quotes rotation, message visibility toggling, and click alert handler.
+      </p>
+    </header>
+
+    <!-- 5 Semantic Metric/Status Elements -->
+    <section class="elements-preview" aria-label="System Metrics">
+      <div class="metric-item" id="elem1">
+        <div class="metric-label">Local Time</div>
+        <div class="metric-value" id="currentTimeVal">--:--</div>
+      </div>
+      <div class="metric-item" id="elem2">
+        <div class="metric-label">Day Segment</div>
+        <div class="metric-value" id="daySegmentVal">Morning</div>
+      </div>
+      <div class="metric-item" id="elem3">
+        <div class="metric-label">Status</div>
+        <div class="metric-value" style="color: var(--success);">Online</div>
+      </div>
+      <div class="metric-item" id="elem4">
+        <div class="metric-label">Visitor Tier</div>
+        <div class="metric-value">Standard</div>
+      </div>
+      <div class="metric-item" id="elem5">
+        <div class="metric-label">Quotes Loaded</div>
+        <div class="metric-value" id="quoteCountVal">5 Active</div>
+      </div>
+    </section>
+
+    <!-- Main Greeting Display (Clickable for Alert) -->
+    <main>
+      <section class="greeting-box" id="greetingContainer" title="Click to trigger alert!">
+        <div class="time-badge" id="timeBadge">Detected System Clock</div>
+        <h2 class="greeting-title" id="greetingText">Welcome to the Portal</h2>
+        <p class="click-hint">&#128070; Click this greeting banner to trigger jQuery alert!</p>
+      </section>
+
+      <!-- Welcome Message with Toggle Feature -->
+      <article id="welcomeMessage">
+        <h3>&#10024; Welcome to our modern web platform!</h3>
+        <p>
+          We are delighted to have you here today. Explore interactive components, customized dashboards,
+          and dynamic data streams tailored specifically to your workflow.
+        </p>
+      </article>
+
+      <!-- Action Buttons -->
+      <div class="button-group">
+        <button id="btnChangeGreeting">
+          &#128161; Change Greeting (Motivational Quote)
+        </button>
+        <button class="secondary" id="btnToggleWelcome">
+          &#128065; Toggle Welcome Message
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div id="alertToast"></div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Question 1 Logic -->
+  <script src="question1.js"></script>
+</body>
+</html>

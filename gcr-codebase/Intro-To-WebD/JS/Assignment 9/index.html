@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 9: jQuery Masterclass Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #162032;
+      --border: #22324b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --accent: #f59e0b;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { width: 100%; max-width: 1100px; }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge-hub {
+      display: inline-block;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Grid of 10 Questions */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .q-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .q-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .q-topics {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .q-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .q-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-launch {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .file-pill {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge-hub">BridgeLabz Training &bull; Lectures 27-29</span>
+      <h1>Assignment 9: jQuery Masterclass Dashboard</h1>
+      <p class="subtitle">
+        Comprehensive interactive solutions for all 10 real-world scenarios. Each question features dedicated HTML and JS files adhering to modern semantic standards.
+      </p>
+    </header>
+
+    <main class="questions-grid">
+      <!-- Q1 -->
+      <a href="question1.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q1</span>
+          <span class="q-topics">Time-based &bull; Toggles &bull; Alerts</span>
+        </div>
+        <h2 class="q-title">Welcome Page Greeting</h2>
+        <p class="q-desc">
+          Greets visitors dynamically based on system clock, cycles motivational quotes, toggles message visibility, and alerts on click.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question1.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q2 -->
+      <a href="question2.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q2</span>
+          <span class="q-topics">Hover &bull; Attribute Selectors &bull; Data</span>
+        </div>
+        <h2 class="q-title">Product Highlight System</h2>
+        <p class="q-desc">
+          Card background highlights, hover specifications reveal, interactive favorite heart toggle, discount attribute styles, and out-of-stock data checks.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question2.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q3 -->
+      <a href="question3.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q3</span>
+          <span class="q-topics">Accordion &bull; DblClick &bull; Traversal</span>
+        </div>
+        <h2 class="q-title">Interactive FAQ Section</h2>
+        <p class="q-desc">
+          Accordion answer toggle, question color shift on hover, double-click collapse all, and input focus/blur parent highlighting.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question3.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q4 -->
+      <a href="question4.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q4</span>
+          <span class="q-topics">Slide &bull; Fade &bull; 5s Auto-Rotation</span>
+        </div>
+        <h2 class="q-title">Special Offer Banner Effects</h2>
+        <p class="q-desc">
+          Hide/show controls, slideUp/slideDown transitions, fadeIn/fadeOut effects, and an automated 5-second cycling promo banner.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question4.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q5 -->
+      <a href="question5.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q5</span>
+          <span class="q-topics">.next() &bull; .children() &bull; .siblings()</span>
+        </div>
+        <h2 class="q-title">Team Members Directory</h2>
+        <p class="q-desc">
+          Hierarchical organizational chart: direct reports on manager click, contact info via .next(), department tinting via .children(), and sibling employee highlighting.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question5.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q6 -->
+      <a href="question6.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q6</span>
+          <span class="q-topics">.on() &bull; .off() &bull; Dynamic DOM</span>
+        </div>
+        <h2 class="q-title">Event Subscription Panel</h2>
+        <p class="q-desc">
+          Subscribe/unsubscribe notification states, dynamic topic additions with delegated .on() listeners, .off() unbinding, and DOM feedback banners.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question6.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q7 -->
+      <a href="question7.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q7</span>
+          <span class="q-topics">.keyup() &bull; .css() Highlight &bull; Filtering</span>
+        </div>
+        <h2 class="q-title">Search &amp; Filter Courses</h2>
+        <p class="q-desc">
+          Real-time catalog search on .keyup(), dynamic text highlighting via .css(), non-matching visibility toggle, and matched count counter.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question7.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q8 -->
+      <a href="question8.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q8</span>
+          <span class="q-topics">.append() &bull; .prepend() &bull; .before()/.after()</span>
+        </div>
+        <h2 class="q-title">Dynamic Blog Posts Manager</h2>
+        <p class="q-desc">
+          Append new posts, prepend featured headlines, remove last post, insert tags with .before()/.after(), and dynamic keyword filtering.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question8.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q9 -->
+      <a href="question9.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q9</span>
+          <span class="q-topics">jQuery.noConflict() &bull; Dual Instances</span>
+        </div>
+        <h2 class="q-title">Multi-jQuery Widgets</h2>
+        <p class="q-desc">
+          Demonstrates coexistence of jQuery 3.7.1 (carousel rotation &amp; active selection) and jQuery 2.2.4 (modal alerts &amp; hover tooltips) using noConflict(true).
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question9.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Q10 -->
+      <a href="question10.html" class="q-card">
+        <div class="q-header">
+          <span class="q-num">Q10</span>
+          <span class="q-topics">Validation &bull; Uniqueness &bull; Dynamic .css()</span>
+        </div>
+        <h2 class="q-title">Registration Form Validation</h2>
+        <p class="q-desc">
+          Multi-field validation verifying name, email uniqueness and regex format, 8+ character password, dynamic red borders via .css(), and success alert.
+        </p>
+        <div class="q-footer">
+          <span class="file-pill">question10.html / .js</span>
+          <span class="btn-launch">Launch Demo &rarr;</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      BridgeLabz Training &bull; Assignment 9: jQuery Fundamentals &bull; Completed November 2026
+    </footer>
+  </div>
+</body>
+</html>

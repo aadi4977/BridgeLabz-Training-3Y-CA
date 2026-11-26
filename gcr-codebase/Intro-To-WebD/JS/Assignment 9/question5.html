@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q5: Team Members Directory - jQuery Assignment 9</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --manager-border: #6366f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { width: 100%; max-width: 860px; }
+    .nav-bar {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .badge {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header { margin-bottom: 24px; }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    p.subtitle { color: var(--text-muted); font-size: 15px; line-height: 1.5; }
+
+    .instructions-card {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: #c7d2fe;
+      line-height: 1.6;
+    }
+
+    /* Traversal Interactive Highlights */
+    .highlight-reports {
+      background: #1e3a5f !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+
+    .highlight-siblings {
+      background: #2a2040 !important;
+      border-color: #a855f7 !important;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+    }
+
+    .department-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .department-header {
+      background: #162032;
+      padding: 16px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .department-header:hover {
+      background: #1e293b;
+    }
+
+    .department-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .dept-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-toggle-team {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-toggle-team:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .department-body {
+      padding: 20px 24px;
+    }
+
+    .manager-card {
+      background: #111827;
+      border: 2px solid var(--manager-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .manager-card:hover {
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .role-manager {
+      background: rgba(99, 102, 241, 0.2);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
+
+    .role-engineer {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .reports-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 20px;
+      border-left: 2px dashed var(--border);
+      margin-left: 12px;
+    }
+
+    .employee-card-wrap {
+      margin-bottom: 6px;
+    }
+
+    .employee-header {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .employee-header:hover {
+      border-color: var(--primary);
+    }
+
+    /* 2. Contact info hidden by default, revealed via .next() on hover */
+    .contact-info {
+      display: none;
+      background: #172554;
+      border: 1px solid #1d4ed8;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      color: #bfdbfe;
+    }
+
+    .contact-info span {
+      margin-right: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+      <span class="badge">Question 5</span>
+    </nav>
+
+    <header>
+      <h1>Team Members Directory</h1>
+      <p class="subtitle">
+        Hierarchical organizational directory demonstrating DOM traversal: direct reports via manager click, <code>.next()</code> contact info on hover, <code>.children()</code> department styling, <code>.siblings()</code> employee highlighting, and <code>.parent().find()</code> team collapse/expansion.
+      </p>
+    </header>
+
+    <div class="instructions-card">
+      &#128161; <strong>How to interact:</strong>
+      <ol style="margin-left: 20px; margin-top: 6px;">
+        <li>Click any <strong>Manager Card</strong> &rarr; highlights all direct reports.</li>
+        <li>Hover over an <strong>Employee Item</strong> &rarr; displays email &amp; phone via <code>.next()</code>.</li>
+        <li>Click a <strong>Department Header</strong> &rarr; changes background of department members via <code>.children()</code>.</li>
+        <li>Click any <strong>Individual Employee</strong> &rarr; highlights all their sibling peers via <code>.siblings()</code>.</li>
+        <li>Click <strong>Collapse / Expand Team</strong> button &rarr; toggles team view using <code>.parent().find()</code>.</li>
+      </ol>
+    </div>
+
+    <main id="directoryRoot">
+      <!-- Department 1: Engineering -->
+      <section class="department-card" id="dept-engineering">
+        <div class="department-header">
+          <div>
+            <span class="department-title">&#128187; Engineering Department</span>
+            <span style="font-size: 13px; color: var(--text-muted); margin-left: 10px;">(Click header to color members via .children())</span>
+          </div>
+          <div class="dept-actions">
+            <button class="btn-toggle-team">&#8645; Collapse / Expand Team</button>
+          </div>
+        </div>
+
+        <div class="department-body">
+          <div class="manager-card" id="mgr-1">
+            <span class="role-tag role-manager">Engineering Lead</span>
+            <h3 style="font-size: 16px; color: #fff;">Sophia Sterling (Engineering Manager)</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">&#128070; Click manager to highlight all 3 direct reports</p>
+          </div>
+
+          <div class="reports-container" id="engineering-reports">
+            <!-- Employee 1 -->
+            <div class="employee-card-wrap">
+              <div class="employee-header">
+                <div>
+                  <span class="role-tag role-engineer">Staff Frontend Engineer</span>
+                  <div style="font-weight: 600;">Alex Rivera</div>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">Hover for details &bull; Click for siblings</div>
+              </div>
+              <div class="contact-info">
+                <span>&#9993; alex.rivera@corp.internal</span>
+                <span>&#9742; +1 (555) 234-5678</span>
+                <span>&#128205; Building B - Floor 4</span>
+              </div>
+            </div>
+
+            <!-- Employee 2 -->
+            <div class="employee-card-wrap">
+              <div class="employee-header">
+                <div>
+                  <span class="role-tag role-engineer">Senior Backend Architect</span>
+                  <div style="font-weight: 600;">Marcus Vance</div>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">Hover for details &bull; Click for siblings</div>
+              </div>
+              <div class="contact-info">
+                <span>&#9993; marcus.vance@corp.internal</span>
+                <span>&#9742; +1 (555) 345-6789</span>
+                <span>&#128205; Remote - East Coast</span>
+              </div>
+            </div>
+
+            <!-- Employee 3 -->
+            <div class="employee-card-wrap">
+              <div class="employee-header">
+                <div>
+                  <span class="role-tag role-engineer">DevOps &amp; Cloud Specialist</span>
+                  <div style="font-weight: 600;">Elena Rostova</div>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">Hover for details &bull; Click for siblings</div>
+              </div>
+              <div class="contact-info">
+                <span>&#9993; elena.rostova@corp.internal</span>
+                <span>&#9742; +1 (555) 456-7890</span>
+                <span>&#128205; Building A - Floor 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Department 2: Product & Design -->
+      <section class="department-card" id="dept-product">
+        <div class="department-header">
+          <div>
+            <span class="department-title">&#127912; Product &amp; Design Department</span>
+            <span style="font-size: 13px; color: var(--text-muted); margin-left: 10px;">(Click header to color members via .children())</span>
+          </div>
+          <div class="dept-actions">
+            <button class="btn-toggle-team">&#8645; Collapse / Expand Team</button>
+          </div>
+        </div>
+
+        <div class="department-body">
+          <div class="manager-card" id="mgr-2">
+            <span class="role-tag role-manager">Director of Product</span>
+            <h3 style="font-size: 16px; color: #fff;">Liam Chen (Product Director)</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">&#128070; Click manager to highlight all 2 direct reports</p>
+          </div>
+
+          <div class="reports-container" id="product-reports">
+            <!-- Employee 4 -->
+            <div class="employee-card-wrap">
+              <div class="employee-header">
+                <div>
+                  <span class="role-tag role-engineer">Lead UI/UX Designer</span>
+                  <div style="font-weight: 600;">Chloe Bennett</div>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">Hover for details &bull; Click for siblings</div>
+              </div>
+              <div class="contact-info">
+                <span>&#9993; chloe.bennett@corp.internal</span>
+                <span>&#9742; +1 (555) 567-8901</span>
+                <span>&#128205; Design Studio - Floor 3</span>
+              </div>
+            </div>
+
+            <!-- Employee 5 -->
+            <div class="employee-card-wrap">
+              <div class="employee-header">
+                <div>
+                  <span class="role-tag role-engineer">Senior Product Manager</span>
+                  <div style="font-weight: 600;">David Kim</div>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">Hover for details &bull; Click for siblings</div>
+              </div>
+              <div class="contact-info">
+                <span>&#9993; david.kim@corp.internal</span>
+                <span>&#9742; +1 (555) 678-9012</span>
+                <span>&#128205; Executive Suite - Floor 5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="question5.js"></script>
+</body>
+</html>

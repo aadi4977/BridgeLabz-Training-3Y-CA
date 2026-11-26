@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q10: Registration Form Validation - jQuery Assignment 9</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { width: 100%; max-width: 650px; }
+    .nav-bar {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .badge {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header { margin-bottom: 24px; }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    p.subtitle { color: var(--text-muted); font-size: 15px; line-height: 1.5; }
+
+    /* Form Container */
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 4. Success Banner */
+    #successMessage {
+      display: none;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--success);
+      color: #a7f3d0;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .error-hint {
+      display: none;
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .help-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 24px;
+    }
+
+    .checkbox-row input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      margin-bottom: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    button.btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.btn-submit:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+      <span class="badge">Question 10</span>
+    </nav>
+
+    <header>
+      <h1>Registration Form Validation</h1>
+      <p class="subtitle">
+        Client-side validation verifying non-empty name, email syntax and uniqueness, 8+ character password, dynamic red border styling with <code>.css()</code> on invalid inputs, and a success confirmation banner.
+      </p>
+    </header>
+
+    <main class="form-card">
+      <!-- 4. Success message if all fields valid -->
+      <div id="successMessage" role="alert">
+        <h3 style="font-weight: 700; margin-bottom: 4px;">&#10004; Registration Successful!</h3>
+        <p id="successDetails">Your account details have been validated and registered successfully.</p>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        <!-- Field 1: Name -->
+        <div class="form-group">
+          <label for="fieldName">Full Name *</label>
+          <input type="text" id="fieldName" class="form-input" placeholder="e.g., Aadi Gupta" />
+          <div class="error-hint" id="nameError">Please enter your full name (cannot be empty).</div>
+        </div>
+
+        <!-- Field 2: Email -->
+        <div class="form-group">
+          <label for="fieldEmail">Email Address *</label>
+          <input type="email" id="fieldEmail" class="form-input" placeholder="e.g., alex.dev@company.com" />
+          <div class="help-hint">Mock taken emails: <code>admin@test.com</code>, <code>user@corp.com</code>, <code>existing@domain.com</code></div>
+          <div class="error-hint" id="emailError">Please enter a valid and available email address.</div>
+        </div>
+
+        <!-- Field 3: Password -->
+        <div class="form-group">
+          <label for="fieldPassword">Password *</label>
+          <input type="password" id="fieldPassword" class="form-input" placeholder="Minimum 8 characters..." />
+          <div class="error-hint" id="passwordError">Password must be at least 8 characters long.</div>
+        </div>
+
+        <!-- Field 4: Confirm Password -->
+        <div class="form-group">
+          <label for="fieldConfirmPassword">Confirm Password *</label>
+          <input type="password" id="fieldConfirmPassword" class="form-input" placeholder="Re-enter password..." />
+          <div class="error-hint" id="confirmPasswordError">Passwords do not match.</div>
+        </div>
+
+        <!-- Field 5: Phone Number -->
+        <div class="form-group">
+          <label for="fieldPhone">Phone Number *</label>
+          <input type="tel" id="fieldPhone" class="form-input" placeholder="e.g., 9876543210 (10 digits)" />
+          <div class="error-hint" id="phoneError">Please enter a valid 10-digit phone number.</div>
+        </div>
+
+        <!-- Checkbox: Terms -->
+        <div class="checkbox-row">
+          <input type="checkbox" id="fieldTerms" />
+          <label for="fieldTerms">I agree to the Terms of Service &amp; Privacy Policy</label>
+        </div>
+        <div class="error-hint" id="termsError" style="margin-top: -16px; margin-bottom: 20px;">
+          You must accept the terms before submitting.
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnSubmitForm">Create Account</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="question10.js"></script>
+</body>
+</html>

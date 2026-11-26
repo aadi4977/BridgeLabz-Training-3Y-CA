@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q6: Event Subscription Panel - jQuery Assignment 9</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --danger: #ef4444;
+      --success: #10b981;
+      --accent: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { width: 100%; max-width: 820px; }
+    .nav-bar {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .badge {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header { margin-bottom: 24px; }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    p.subtitle { color: var(--text-muted); font-size: 15px; line-height: 1.5; }
+
+    /* Success Message Insertion Zone */
+    #notificationArea {
+      margin-bottom: 20px;
+      min-height: 20px;
+    }
+
+    .alert-banner {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--success);
+      color: #a7f3d0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .alert-banner.danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Add New Topic Input Section */
+    .add-topic-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .add-topic-box h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    button.btn-primary:hover {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    /* Topics List Container */
+    .topics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .topic-item.subscribed {
+      border-color: var(--success);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), var(--card-bg));
+    }
+
+    .topic-info h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .topic-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .topic-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-sub-toggle {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .btn-sub-toggle.is-subscribed {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn-remove-topic {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--danger);
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-remove-topic:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+      <span class="badge">Question 6</span>
+    </nav>
+
+    <header>
+      <h1>Event Subscription Panel</h1>
+      <p class="subtitle">
+        Manage subscriptions with dynamic DOM insertions, <code>.on()</code> delegation, event detachment via <code>.off()</code>, and real-time status alerts.
+      </p>
+    </header>
+
+    <!-- Zone where success notifications are dynamically inserted into DOM -->
+    <div id="notificationArea" aria-live="polite"></div>
+
+    <!-- Section: Dynamically add new subscription topic -->
+    <section class="add-topic-box">
+      <h2>&#10133; Add New Subscription Topic</h2>
+      <div class="input-row">
+        <input type="text" id="newTopicTitle" placeholder="Topic title (e.g., Cloud Architecture, AI News)..." />
+        <input type="text" id="newTopicDesc" placeholder="Brief description..." />
+        <button class="btn-primary" id="btnAddTopic">Add Topic</button>
+      </div>
+    </section>
+
+    <!-- Pre-loaded Topics: 5 Items -->
+    <main class="topics-list" id="topicsContainer">
+      <article class="topic-item" data-id="top-1">
+        <div class="topic-info">
+          <h3>&#128187; Web Development Weekly</h3>
+          <p>Curated tutorials, ECMAScript updates, and frontend tools.</p>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-sub-toggle">&#128276; Subscribe</button>
+          <button class="btn-remove-topic">&#128465; Remove</button>
+        </div>
+      </article>
+
+      <article class="topic-item" data-id="top-2">
+        <div class="topic-info">
+          <h3>&#128272; Cybersecurity &amp; Vulnerability Alerts</h3>
+          <p>Immediate zero-day patches, CVE dispatches, and threat analysis.</p>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-sub-toggle">&#128276; Subscribe</button>
+          <button class="btn-remove-topic">&#128465; Remove</button>
+        </div>
+      </article>
+
+      <article class="topic-item" data-id="top-3">
+        <div class="topic-info">
+          <h3>&#9889; High-Performance Cloud &amp; DevOps</h3>
+          <p>Kubernetes optimization, serverless architecture, and CI/CD tips.</p>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-sub-toggle">&#128276; Subscribe</button>
+          <button class="btn-remove-topic">&#128465; Remove</button>
+        </div>
+      </article>
+
+      <article class="topic-item" data-id="top-4">
+        <div class="topic-info">
+          <h3>&#129302; Machine Learning &amp; AI Research</h3>
+          <p>Cutting-edge model papers, neural network frameworks, and LLM guides.</p>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-sub-toggle">&#128276; Subscribe</button>
+          <button class="btn-remove-topic">&#128465; Remove</button>
+        </div>
+      </article>
+
+      <article class="topic-item" data-id="top-5">
+        <div class="topic-info">
+          <h3>&#128200; Tech Leadership &amp; Engineering Culture</h3>
+          <p>Team scaling strategies, agile workflows, and mentorship playbooks.</p>
+        </div>
+        <div class="topic-actions">
+          <button class="btn-sub-toggle">&#128276; Subscribe</button>
+          <button class="btn-remove-topic">&#128465; Remove</button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="question6.js"></script>
+</body>
+</html>

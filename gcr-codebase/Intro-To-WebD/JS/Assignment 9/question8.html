@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q8: Dynamic Blog Posts - jQuery Assignment 9</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --danger: #ef4444;
+      --success: #10b981;
+      --accent: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { width: 100%; max-width: 860px; }
+    .nav-bar {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .badge {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header { margin-bottom: 24px; }
+    h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    p.subtitle { color: var(--text-muted); font-size: 15px; line-height: 1.5; }
+
+    /* Admin Action Toolbar */
+    .admin-toolbar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    button.btn-danger {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: var(--danger);
+    }
+
+    button.btn-danger:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    button.btn-accent {
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--accent);
+    }
+
+    button.btn-accent:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* Keyword Search Bar */
+    .keyword-filter-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .filter-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Blog Posts Container */
+    .posts-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .blog-post {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    /* 5. Highlight posts with specific keywords dynamically */
+    .blog-post.keyword-matched {
+      border-color: var(--accent) !important;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), var(--card-bg)) !important;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .featured-tag {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .post-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .post-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .post-body {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    /* Tags container */
+    .post-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .post-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* Placement tags inserted via .before() / .after() */
+    .prefix-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: #4338ca;
+      color: #e0e7ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+
+    .suffix-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: #065f46;
+      color: #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+      <span class="badge">Question 8</span>
+    </nav>
+
+    <header>
+      <h1>Dynamic Blog Posts Manager</h1>
+      <p class="subtitle">
+        Admin dashboard showcasing <code>.append()</code> for new posts, <code>.prepend()</code> for featured headlines, <code>.remove()</code> on last post, <code>.before()</code> / <code>.after()</code> tag insertions, and dynamic keyword highlighting.
+      </p>
+    </header>
+
+    <!-- Admin Operations Toolbar -->
+    <section class="admin-toolbar" aria-label="Admin Operations">
+      <div class="toolbar-row">
+        <button id="btnAddPost">&#10133; Add New Post (.append())</button>
+        <button class="btn-accent" id="btnPrependPost">&#11088; Prepend Featured Post (.prepend())</button>
+        <button class="btn-danger" id="btnRemoveLast">&#128465; Remove Last Post (.remove())</button>
+        <button id="btnAddTags">&#127991; Insert Tags (.before() / .after())</button>
+      </div>
+
+      <div class="keyword-filter-row">
+        <label for="keywordInput" style="font-size: 13px; font-weight: 600; color: var(--text-muted);">
+          Keyword Highlighter:
+        </label>
+        <input
+          type="text"
+          id="keywordInput"
+          class="filter-input"
+          placeholder="Type keyword to highlight matching posts (e.g., architecture, performance, security)..."
+        />
+        <button id="btnClearHighlight" style="padding: 9px 14px;">Reset</button>
+      </div>
+    </section>
+
+    <!-- 5 Initial Blog Posts -->
+    <main class="posts-container" id="postsContainer">
+      <!-- Post 1 -->
+      <article class="blog-post" id="post-1">
+        <div class="post-header">
+          <h2 class="post-title">Mastering Modern Micro-Frontend Architecture</h2>
+          <span class="post-date">Nov 20, 2026</span>
+        </div>
+        <p class="post-body">
+          Micro-frontends decompose monolithic web applications into independent, deployable units. We evaluate Webpack Module Federation, custom elements, and routing synchronizers.
+        </p>
+        <div class="post-tags-row">
+          <span class="post-tag">architecture</span>
+          <span class="post-tag">micro-frontend</span>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="blog-post" id="post-2">
+        <div class="post-header">
+          <h2 class="post-title">Ultra-High Web Performance &amp; INP Optimization</h2>
+          <span class="post-date">Nov 18, 2026</span>
+        </div>
+        <p class="post-body">
+          Interaction to Next Paint (INP) is crucial for Core Web Vitals. Discover how decoupling heavy JavaScript tasks with requestIdleCallback dramatically improves frame rates.
+        </p>
+        <div class="post-tags-row">
+          <span class="post-tag">performance</span>
+          <span class="post-tag">core-web-vitals</span>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="blog-post" id="post-3">
+        <div class="post-header">
+          <h2 class="post-title">Enterprise Security: Zero-Trust Web Applications</h2>
+          <span class="post-date">Nov 15, 2026</span>
+        </div>
+        <p class="post-body">
+          Protecting distributed cloud apps requires comprehensive token introspection, Content Security Policy (CSP Level 3), Subresource Integrity (SRI), and HTTP strict headers.
+        </p>
+        <div class="post-tags-row">
+          <span class="post-tag">security</span>
+          <span class="post-tag">zero-trust</span>
+        </div>
+      </article>
+
+      <!-- Post 4 -->
+      <article class="blog-post" id="post-4">
+        <div class="post-header">
+          <h2 class="post-title">The Evolution of jQuery in Modern Tech Stacks</h2>
+          <span class="post-date">Nov 12, 2026</span>
+        </div>
+        <p class="post-body">
+          While reactive frameworks dominate single-page applications, jQuery remains unmatched in velocity for widget embedding, legacy enterprise migrations, and fast DOM orchestration.
+        </p>
+        <div class="post-tags-row">
+          <span class="post-tag">jquery</span>
+          <span class="post-tag">javascript</span>
+        </div>
+      </article>
+
+      <!-- Post 5 -->
+      <article class="blog-post" id="post-5">
+        <div class="post-header">
+          <h2 class="post-title">Optimizing Asynchronous State with Observables</h2>
+          <span class="post-date">Nov 08, 2026</span>
+        </div>
+        <p class="post-body">
+          Handling high-frequency event streams, drag-and-drop operations, and real-time WebSocket feeds cleanly using declarative reactive event pipelines and operators.
+        </p>
+        <div class="post-tags-row">
+          <span class="post-tag">reactive</span>
+          <span class="post-tag">architecture</span>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="question8.js"></script>
+</body>
+</html>
