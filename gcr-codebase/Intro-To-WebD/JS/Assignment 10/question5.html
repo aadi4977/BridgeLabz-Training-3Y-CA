@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q5: College Timetable Viewer - Assignment 10</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .timetable-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .class-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .class-subject {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .class-faculty {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .class-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Assignment 10</a>
+      <span class="badge">Q5 &bull; Fetch + Dynamic Rendering</span>
+    </nav>
+
+    <h1>College Timetable Viewer</h1>
+    <p class="subtitle">Select a weekday to fetch scheduled classes from <code>/timetable?day=...</code> using Fetch API.</p>
+
+    <div class="endpoint-hint">
+      <span>Endpoint: <strong>http://localhost:3005/timetable?day=Monday</strong></span>
+      <span>DB: <strong>q5-db.json</strong> (Port 3005)</span>
+    </div>
+
+    <div>
+      <label for="weekdaySelect">Select Weekday</label>
+      <select id="weekdaySelect">
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+      </select>
+    </div>
+
+    <div id="loadingIndicator" class="loading-wrap hidden" role="status">
+      <progress class="loading-spinner" aria-label="Loading timetable"></progress>
+      <span>Loading timetable...</span>
+    </div>
+
+    <div id="errorBanner" class="alert alert-error hidden" role="alert"></div>
+
+    <section id="timetableContainer" class="timetable-list" aria-live="polite"></section>
+  </main>
+
+  <script src="question5.js"></script>
+</body>
+</html>

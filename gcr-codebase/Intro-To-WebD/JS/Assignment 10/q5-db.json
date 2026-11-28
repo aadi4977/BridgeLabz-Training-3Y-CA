@@ -1,0 +1,46 @@
+{
+  "timetable": [
+    {
+      "id": 1,
+      "day": "Monday",
+      "subject": "Web Development & REST APIs",
+      "faculty": "Prof. Ankit Deshmukh",
+      "time": "09:00 AM - 10:30 AM"
+    },
+    {
+      "id": 2,
+      "day": "Monday",
+      "subject": "Data Structures & Algorithms",
+      "faculty": "Dr. Kavita Rao",
+      "time": "11:00 AM - 12:30 PM"
+    },
+    {
+      "id": 3,
+      "day": "Tuesday",
+      "subject": "Database Management Systems",
+      "faculty": "Prof. Suresh Iyer",
+      "time": "10:00 AM - 11:30 AM"
+    },
+    {
+      "id": 4,
+      "day": "Wednesday",
+      "subject": "Operating Systems",
+      "faculty": "Dr. Neeraj Verma",
+      "time": "09:30 AM - 11:00 AM"
+    },
+    {
+      "id": 5,
+      "day": "Thursday",
+      "subject": "Computer Networks",
+      "faculty": "Prof. Pooja Kulkarni",
+      "time": "01:30 PM - 03:00 PM"
+    },
+    {
+      "id": 6,
+      "day": "Friday",
+      "subject": "Software Engineering Lab",
+      "faculty": "Prof. Ankit Deshmukh",
+      "time": "02:00 PM - 04:00 PM"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q4: Multi-API Dashboard - Assignment 10</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .skeleton-line {
+      height: 16px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    .skeleton-value {
+      height: 40px;
+      width: 60%;
+      border-radius: 8px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Assignment 10</a>
+      <span class="badge">Q4 &bull; Fetch + Promise.all</span>
+    </nav>
+
+    <h1>Multi-API Dashboard</h1>
+    <p class="subtitle">Simultaneously fetches <code>/users</code>, <code>/orders</code>, and <code>/products</code> using <code>Promise.all</code>.</p>
+
+    <div class="endpoint-hint">
+      <span>Endpoints: <strong>http://localhost:3004/{users,orders,products}</strong></span>
+      <span>DB: <strong>q4-db.json</strong> (Port 3004)</span>
+    </div>
+
+    <div id="warningBanner" class="alert alert-warning hidden" role="alert"></div>
+
+    <section id="dashboardGrid" class="stats-grid" aria-live="polite"></section>
+
+    <div class="actions-row">
+      <button type="button" id="reloadBtn" class="btn btn-primary">Reload Dashboard</button>
+      <button type="button" id="simulateErrorBtn" class="btn btn-secondary">Simulate Partial API Failure</button>
+    </div>
+  </main>
+
+  <script src="question4.js"></script>
+</body>
+</html>

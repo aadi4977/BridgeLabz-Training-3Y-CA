@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 10: APIs and Endpoints</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .nav-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .nav-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .nav-card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .nav-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="nav-bar">
+      <span class="badge">Assignment 10 &bull; APIs &amp; Endpoints</span>
+    </nav>
+
+    <h1>APIs and Endpoints Hub</h1>
+    <p class="subtitle">
+      Each question uses its own isolated <code>db.json</code> file running on a dedicated JSON Server port (3001–3006).
+    </p>
+
+    <div class="endpoint-hint">
+      <span>Quick Start: <code>npm run start:q1</code> ... <code>npm run start:q6</code></span>
+      <span>Folder: <strong>Assignment 10</strong></span>
+    </div>
+
+    <section class="cards-grid">
+      <a class="nav-card" href="question1.html">
+        <div>
+          <h2>Q1. Live Search</h2>
+          <p>Real-time product search using jQuery AJAX <code>GET /products?q=...</code> with loading spinner.</p>
+        </div>
+        <div class="card-meta">
+          <span>q1-db.json</span>
+          <span>Port 3001</span>
+        </div>
+      </a>
+
+      <a class="nav-card" href="question2.html">
+        <div>
+          <h2>Q2. Employee Status</h2>
+          <p>XMLHttpRequest dashboard with optimistic status toggle via <code>PATCH</code> and error rollback.</p>
+        </div>
+        <div class="card-meta">
+          <span>q2-db.json</span>
+          <span>Port 3002</span>
+        </div>
+      </a>
+
+      <a class="nav-card" href="question3.html">
+        <div>
+          <h2>Q3. Task Manager</h2>
+          <p>Filter tasks with jQuery AJAX query params and toggle completion via <code>PATCH</code>.</p>
+        </div>
+        <div class="card-meta">
+          <span>q3-db.json</span>
+          <span>Port 3003</span>
+        </div>
+      </a>
+
+      <a class="nav-card" href="question4.html">
+        <div>
+          <h2>Q4. Multi-API Dashboard</h2>
+          <p>Simultaneous Fetch + <code>Promise.all</code> across 3 endpoints with loading skeletons.</p>
+        </div>
+        <div class="card-meta">
+          <span>q4-db.json</span>
+          <span>Port 3004</span>
+        </div>
+      </a>
+
+      <a class="nav-card" href="question5.html">
+        <div>
+          <h2>Q5. Timetable Viewer</h2>
+          <p>Dynamic weekday timetable fetched via <code>GET /timetable?day=...</code> with empty-day state.</p>
+        </div>
+        <div class="card-meta">
+          <span>q5-db.json</span>
+          <span>Port 3005</span>
+        </div>
+      </a>
+
+      <a class="nav-card" href="question6.html">
+        <div>
+          <h2>Q6. User Registration</h2>
+          <p>Duplicate email check via Axios <code>GET</code> followed by Axios <code>POST</code> submission.</p>
+        </div>
+        <div class="card-meta">
+          <span>q6-db.json</span>
+          <span>Port 3006</span>
+        </div>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

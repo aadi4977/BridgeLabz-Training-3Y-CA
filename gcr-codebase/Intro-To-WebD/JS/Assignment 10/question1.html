@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q1: Real-Time Live Search - Assignment 10</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .product-card img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--success);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="nav-bar">
+      <a href="index.html" class="back-link">&larr; Back to Assignment 10</a>
+      <span class="badge">Q1 &bull; jQuery AJAX</span>
+    </nav>
+
+    <h1>Real-Time Live Search</h1>
+    <p class="subtitle">Type in the search box below to query <code>/products?q=value</code> using jQuery AJAX.</p>
+
+    <div class="endpoint-hint">
+      <span>Endpoint: <strong>http://localhost:3001/products</strong></span>
+      <span>DB: <strong>q1-db.json</strong> (Port 3001)</span>
+    </div>
+
+    <div>
+      <label for="searchInput">Search Products</label>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search by product name (e.g., Keyboard, Monitor, Mouse)..."
+        autocomplete="off"
+      />
+    </div>
+
+    <div id="loadingIndicator" class="loading-wrap hidden" role="status" aria-live="polite">
+      <progress class="loading-spinner" aria-label="Searching products"></progress>
+      <span>Searching products...</span>
+    </div>
+
+    <div id="errorBanner" class="alert alert-error hidden" role="alert"></div>
+
+    <section id="resultsContainer" class="products-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="question1.js"></script>
+</body>
+</html>

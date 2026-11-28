@@ -1,0 +1,13 @@
+{
+  "name": "assignment-10-apis-and-endpoints",
+  "version": "1.0.0",
+  "description": "Assignment 10: APIs and Endpoints using jQuery AJAX, XMLHttpRequest, Fetch API, Promise.all, and Axios with separate JSON Server ports.",
+  "scripts": {
+    "start:q1": "npx json-server@0.17.4 --watch q1-db.json --port 3001",
+    "start:q2": "npx json-server@0.17.4 --watch q2-db.json --port 3002",
+    "start:q3": "npx json-server@0.17.4 --watch q3-db.json --port 3003",
+    "start:q4": "npx json-server@0.17.4 --watch q4-db.json --port 3004",
+    "start:q5": "npx json-server@0.17.4 --watch q5-db.json --port 3005",
+    "start:q6": "npx json-server@0.17.4 --watch q6-db.json --port 3006"
+  }
+}

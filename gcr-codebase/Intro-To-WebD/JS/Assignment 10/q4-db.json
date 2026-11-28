@@ -1,0 +1,26 @@
+{
+  "users": [
+    { "id": 1, "name": "Aadi Gupta", "role": "Admin" },
+    { "id": 2, "name": "Riya Singh", "role": "Customer" },
+    { "id": 3, "name": "Kabir Patel", "role": "Customer" },
+    { "id": 4, "name": "Meera Joshi", "role": "Vendor" },
+    { "id": 5, "name": "Devansh Rao", "role": "Customer" },
+    { "id": 6, "name": "Neha Kapoor", "role": "Customer" }
+  ],
+  "orders": [
+    { "id": 101, "userId": 2, "total": 199.99, "status": "Delivered" },
+    { "id": 102, "userId": 3, "total": 349.00, "status": "Shipped" },
+    { "id": 103, "userId": 5, "total": 59.99, "status": "Processing" },
+    { "id": 104, "userId": 2, "total": 129.50, "status": "Delivered" },
+    { "id": 105, "userId": 6, "total": 249.00, "status": "Processing" }
+  ],
+  "products": [
+    { "id": 1, "name": "Wireless Headphones", "stock": 24 },
+    { "id": 2, "name": "Mechanical Keyboard", "stock": 15 },
+    { "id": 3, "name": "4K Monitor", "stock": 8 },
+    { "id": 4, "name": "Ergonomic Mouse", "stock": 42 },
+    { "id": 5, "name": "USB-C Hub", "stock": 31 },
+    { "id": 6, "name": "Smart Watch Pro", "stock": 12 },
+    { "id": 7, "name": "Portable SSD 1TB", "stock": 19 }
+  ]
+}

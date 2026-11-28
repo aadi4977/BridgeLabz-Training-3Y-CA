@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Aadi Gupta",
+      "email": "aadi@example.com",
+      "password": "hashed_password_1"
+    },
+    {
+      "id": 2,
+      "name": "Riya Sharma",
+      "email": "riya@example.com",
+      "password": "hashed_password_2"
+    },
+    {
+      "id": 3,
+      "name": "Kabir Verma",
+      "email": "kabir@example.com",
+      "password": "hashed_password_3"
+    },
+    {
+      "id": 4,
+      "name": "Sneha Patel",
+      "email": "sneha@example.com",
+      "password": "hashed_password_4"
+    },
+    {
+      "id": 5,
+      "name": "Vikram Joshi",
+      "email": "vikram@example.com",
+      "password": "hashed_password_5"
+    }
+  ]
+}

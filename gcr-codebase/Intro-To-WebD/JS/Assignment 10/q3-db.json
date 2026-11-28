@@ -1,0 +1,40 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Set up JSON Server endpoints for Assignment 10",
+      "priority": "High",
+      "completed": true
+    },
+    {
+      "id": 2,
+      "title": "Implement jQuery AJAX live search filter",
+      "priority": "High",
+      "completed": false
+    },
+    {
+      "id": 3,
+      "title": "Add loading spinner and empty state UI",
+      "priority": "Medium",
+      "completed": true
+    },
+    {
+      "id": 4,
+      "title": "Write unit documentation in README.md",
+      "priority": "Low",
+      "completed": false
+    },
+    {
+      "id": 5,
+      "title": "Test PATCH request rollback on server failure",
+      "priority": "Medium",
+      "completed": false
+    },
+    {
+      "id": 6,
+      "title": "Refactor CSS custom properties for dark theme",
+      "priority": "Low",
+      "completed": true
+    }
+  ]
+}

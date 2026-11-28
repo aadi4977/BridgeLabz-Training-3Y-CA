@@ -1,0 +1,46 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Noise-Canceling Headphones",
+      "price": 199.99,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%231e293b'/%3E%3Cpath d='M32 64a28 28 0 0 1 56 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='24' y='62' width='14' height='28' rx='6' fill='%2338bdf8'/%3E%3Crect x='82' y='62' width='14' height='28' rx='6' fill='%2338bdf8'/%3E%3C/svg%3E"
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Gaming Keyboard",
+      "price": 129.50,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%231e293b'/%3E%3Crect x='16' y='38' width='88' height='44' rx='8' fill='none' stroke='%23a78bfa' stroke-width='5'/%3E%3Crect x='26' y='48' width='10' height='8' rx='2' fill='%23a78bfa'/%3E%3Crect x='42' y='48' width='10' height='8' rx='2' fill='%23a78bfa'/%3E%3Crect x='58' y='48' width='10' height='8' rx='2' fill='%23a78bfa'/%3E%3Crect x='74' y='48' width='20' height='8' rx='2' fill='%23a78bfa'/%3E%3Crect x='34' y='64' width='52' height='8' rx='2' fill='%23a78bfa'/%3E%3C/svg%3E"
+    },
+    {
+      "id": 3,
+      "name": "4K Ultra HD Monitor 27-inch",
+      "price": 349.00,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%231e293b'/%3E%3Crect x='18' y='24' width='84' height='54' rx='6' fill='none' stroke='%2310b981' stroke-width='5'/%3E%3Cpath d='M50 78v14M70 78v14M40 92h40' stroke='%2310b981' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    },
+    {
+      "id": 4,
+      "name": "Ergonomic Wireless Mouse",
+      "price": 59.99,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%231e293b'/%3E%3Crect x='38' y='22' width='44' height='76' rx='22' fill='none' stroke='%23f59e0b' stroke-width='5'/%3E%3Cline x1='60' y1='34' x2='60' y2='48' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    },
+    {
+      "id": 5,
+      "name": "USB-C Multiport Hub Adapter",
+      "price": 44.95,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%231e293b'/%3E%3Crect x='24' y='44' width='72' height='32' rx='6' fill='none' stroke='%23f472b6' stroke-width='5'/%3E%3Ccircle cx='40' cy='60' r='4' fill='%23f472b6'/%3E%3Ccircle cx='56' cy='60' r='4' fill='%23f472b6'/%3E%3Ccircle cx='72' cy='60' r='4' fill='%23f472b6'/%3E%3C/svg%3E"
+    },
+    {
+      "id": 6,
+      "name": "Smart Fitness Watch Pro",
+      "price": 249.00,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%231e293b'/%3E%3Crect x='36' y='32' width='48' height='56' rx='12' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cpath d='M48 20h24M48 100h24' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M46 62l10-12 8 8 10-12' fill='none' stroke='%2310b981' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    },
+    {
+      "id": 7,
+      "name": "Portable SSD 1TB NVMe",
+      "price": 109.99,
+      "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%231e293b'/%3E%3Crect x='32' y='22' width='56' height='76' rx='10' fill='none' stroke='%23fb923c' stroke-width='5'/%3E%3Ccircle cx='60' cy='50' r='8' fill='%23fb923c'/%3E%3Cline x1='46' y1='76' x2='74' y2='76' stroke='%23fb923c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    }
+  ]
+}
