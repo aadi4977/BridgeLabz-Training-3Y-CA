@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Kyoto Sunset Pagoda">
+  <defs>
+    <linearGradient id="sky3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#sky3)"/>
+  <circle cx="840" cy="180" r="95" fill="#fef08a" opacity="0.88"/>
+  <path d="M0 370 Q320 310 640 360 T1200 350 L1200 500 L0 500 Z" fill="#431407"/>
+  <rect x="460" y="210" width="120" height="190" fill="#1c1917"/>
+  <polygon points="420,220 520,175 620,220" fill="#0f172a"/>
+  <polygon points="435,280 520,242 605,280" fill="#0f172a"/>
+  <polygon points="445,340 520,305 595,340" fill="#0f172a"/>
+</svg>

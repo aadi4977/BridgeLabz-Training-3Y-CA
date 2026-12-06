@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Santorini Aegean Coastline">
+  <defs>
+    <linearGradient id="sky1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#sky1)"/>
+  <circle cx="960" cy="110" r="54" fill="#fde047" opacity="0.9"/>
+  <rect y="330" width="1200" height="170" fill="#0369a1"/>
+  <path d="M0 360 Q180 310 340 355 T700 350 T1050 345 L1200 365 L1200 500 L0 500 Z" fill="#0c4a6e" opacity="0.55"/>
+  <path d="M120 350 L240 210 L420 220 L510 350 Z" fill="#f8fafc"/>
+  <path d="M260 220 C260 175 340 175 340 220 Z" fill="#1d4ed8"/>
+  <rect x="285" y="235" width="32" height="44" rx="4" fill="#0284c7"/>
+  <rect x="355" y="245" width="38" height="52" rx="4" fill="#e2e8f0"/>
+</svg>

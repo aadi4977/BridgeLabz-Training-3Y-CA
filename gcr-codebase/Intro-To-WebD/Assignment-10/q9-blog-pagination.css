@@ -1,0 +1,9 @@
+/* Custom styles complementing Bootstrap pagination for Q9: Blog Pagination & Pager */
+
+.card {
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.08) !important;
+}

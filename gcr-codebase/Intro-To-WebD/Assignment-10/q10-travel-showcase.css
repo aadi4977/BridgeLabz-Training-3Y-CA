@@ -1,0 +1,16 @@
+/* Custom styles for Q10: Travel Agency Showcase */
+
+.carousel-img {
+  height: 420px;
+  object-fit: cover;
+}
+
+.progress-tall {
+  height: 1.5rem;
+}
+
+@media (max-width: 576px) {
+  .carousel-img {
+    height: 300px;
+  }
+}

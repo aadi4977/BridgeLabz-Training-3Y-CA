@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280" role="img" aria-label="Wireless Noise-Cancelling Headphones">
+  <defs>
+    <linearGradient id="p1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" fill="url(#p1)"/>
+  <path d="M125 150c0-52 33-86 75-86s75 34 75 86" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+  <rect x="104" y="138" width="34" height="68" rx="14" fill="#0f172a"/>
+  <rect x="262" y="138" width="34" height="68" rx="14" fill="#0f172a"/>
+  <rect x="132" y="148" width="12" height="48" rx="6" fill="#3b82f6"/>
+  <rect x="256" y="148" width="12" height="48" rx="6" fill="#3b82f6"/>
+</svg>

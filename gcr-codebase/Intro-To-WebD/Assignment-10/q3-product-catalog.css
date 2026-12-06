@@ -1,0 +1,21 @@
+/* Custom hover transitions complementing Bootstrap .shadow-sm for Q3: Product Catalog */
+
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.14) !important;
+}
+
+.product-img {
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280" role="img" aria-label="Ergonomic Laptop Stand">
+  <defs>
+    <linearGradient id="p4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" fill="url(#p4)"/>
+  <path d="M100 185 L210 95 L290 105 L180 195 Z" fill="#475569"/>
+  <path d="M115 210 L295 210" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M235 130 L275 206" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+  <rect x="125" y="75" width="135" height="86" rx="8" transform="rotate(-18 190 120)" fill="#0f172a"/>
+  <rect x="133" y="83" width="119" height="70" rx="4" transform="rotate(-18 190 120)" fill="#8b5cf6"/>
+</svg>

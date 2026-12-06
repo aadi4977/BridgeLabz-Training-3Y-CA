@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q3 — DeskCraft Store | Product Catalog</title>
+  <!-- Bootstrap 5.3.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="q3-product-catalog.css">
+</head>
+<body class="bg-light">
+
+  <header class="bg-dark text-white py-4 mb-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+        <div>
+          <h1 class="h2 fw-bold mb-1">DeskCraft Essentials</h1>
+          <p class="text-secondary mb-0">Curated hardware for focused workspaces</p>
+        </div>
+        <span class="badge bg-primary fs-6 mt-3 mt-md-0 align-self-start align-self-md-center">
+          Free Shipping Over $75
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <section aria-labelledby="catalog-heading">
+      <div class="d-flex justify-content-between align-items-baseline mb-4">
+        <h2 id="catalog-heading" class="h4 fw-bold mb-0">Featured Gear</h2>
+        <span class="text-muted small">Showing 4 products</span>
+      </div>
+
+      <!-- Bootstrap Grid: 1 col on mobile (col-12), 2 cols on tablets (col-sm-6), 4 cols on desktop (col-md-3) -->
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-12 col-sm-6 col-md-3">
+          <article class="card h-100 border-0 shadow-sm product-card">
+            <img src="images/product-1.svg" class="card-img-top product-img" alt="Studio ANC Wireless Headphones">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold card-title">Studio ANC Headphones</h3>
+              <p class="text-muted small mb-3">40-hour battery with hybrid active noise cancellation.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold text-primary">$149</span>
+                <button type="button" class="btn btn-outline-primary btn-sm fw-semibold">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-12 col-sm-6 col-md-3">
+          <article class="card h-100 border-0 shadow-sm product-card">
+            <img src="images/product-2.svg" class="card-img-top product-img" alt="Pulse Fit Smartwatch">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold card-title">Pulse Fit Smartwatch</h3>
+              <p class="text-muted small mb-3">AMOLED display, heart-rate tracking, and 7-day battery.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold text-primary">$189</span>
+                <button type="button" class="btn btn-outline-primary btn-sm fw-semibold">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-12 col-sm-6 col-md-3">
+          <article class="card h-100 border-0 shadow-sm product-card">
+            <img src="images/product-3.svg" class="card-img-top product-img" alt="Tactile 75% Mechanical Keyboard">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold card-title">Tactile 75% Keyboard</h3>
+              <p class="text-muted small mb-3">Hot-swappable switches with PBT keycaps and USB-C.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold text-primary">$119</span>
+                <button type="button" class="btn btn-outline-primary btn-sm fw-semibold">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-12 col-sm-6 col-md-3">
+          <article class="card h-100 border-0 shadow-sm product-card">
+            <img src="images/product-4.svg" class="card-img-top product-img" alt="Alloy Ergonomic Laptop Stand">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 fw-bold card-title">Alloy Laptop Stand</h3>
+              <p class="text-muted small mb-3">CNC-machined aluminum riser for improved posture.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold text-primary">$59</span>
+                <button type="button" class="btn btn-outline-primary btn-sm fw-semibold">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-top py-4 text-center text-muted">
+    <div class="container">
+      <small>&copy; 2026 DeskCraft Essentials &middot; Responsive 4/2/1 Grid Demo</small>
+    </div>
+  </footer>
+
+</body>
+</html>

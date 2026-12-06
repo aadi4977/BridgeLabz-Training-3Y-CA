@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Swiss Alps Mountain Peaks">
+  <defs>
+    <linearGradient id="sky2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#sky2)"/>
+  <circle cx="240" cy="120" r="46" fill="#fef08a"/>
+  <polygon points="80,440 340,140 600,440" fill="#334155"/>
+  <polygon points="340,140 265,228 310,215 350,238 415,228" fill="#f8fafc"/>
+  <polygon points="420,440 720,105 1020,440" fill="#1e293b"/>
+  <polygon points="720,105 638,198 690,185 738,210 802,198" fill="#f8fafc"/>
+  <polygon points="740,440 990,185 1200,440" fill="#475569"/>
+  <rect y="410" width="1200" height="90" fill="#0f766e"/>
+</svg>

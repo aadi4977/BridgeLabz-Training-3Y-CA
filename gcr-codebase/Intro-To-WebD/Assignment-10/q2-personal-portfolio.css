@@ -1,0 +1,11 @@
+/* Custom styles complementing Bootstrap 5 utilities for Q2: Personal Portfolio */
+
+.profile-avatar {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+}
+
+.bio-copy {
+  max-width: 620px;
+}
